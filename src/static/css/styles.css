@@ -1,0 +1,148 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h1 {
+    color: #27ae60;
+    font-size: 24px;
+}
+
+.subtitle {
+    color: #555;
+}
+
+/* Upload area with preview */
+.drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    margin: 15px auto 10px;
+    border: 2px dashed #27ae60;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #27ae60;
+    overflow: hidden;
+}
+
+.preview {
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 6px;
+}
+
+/* File Upload Button */
+input[type="file"] {
+    display: block;
+    margin: 10px auto 15px;
+    padding: 10px;
+    border: 2px solid #27ae60;
+    border-radius: 5px;
+    width: 80%;
+}
+
+/* Predict Button */
+button {
+    background: #27ae60;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #219150;
+}
+
+/* Error message */
+.error {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fdecea;
+    color: #a12622;
+}
+
+/* Prediction Result */
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #e8f5e9;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+/* Predicted Category */
+.result h2 {
+    font-size: 22px;
+    color: #2d572c;
+    text-align: center;
+}
+
+.result h2 span {
+    font-weight: bold;
+    color: #2d572c;
+}
+
+.confidence {
+    background: #cfe8d3;
+    border-radius: 6px;
+    height: 10px;
+    margin: 0 0 22px;
+    position: relative;
+}
+
+.confidence .bar {
+    background: #27ae60;
+    height: 100%;
+    border-radius: 6px;
+}
+
+.confidence small {
+    display: block;
+    text-align: center;
+    margin-top: 4px;
+    color: #2d572c;
+}
+
+.tag {
+    background: #27ae60;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.others {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    input[type="file"] {
+        width: 100%;
+    }
+}

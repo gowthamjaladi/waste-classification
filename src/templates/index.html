@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Classification AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>♻️ Waste Classification AI</h1>
+        <p class="subtitle">Upload an image to identify its waste category and recyclability.</p>
+
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <label class="drop" for="file">
+                <img id="preview" class="preview" alt="" {% if preview %}src="{{ preview }}"{% else %}hidden{% endif %}>
+                <span id="hint" {% if preview %}hidden{% endif %}>Click to choose a photo of a waste item</span>
+            </label>
+            <input id="file" type="file" name="file" accept="image/*" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            {% set info = result.info %}
+            <div class="result">
+                <h2>{{ info.icon }} Predicted Category: <span>{{ info.label }}</span></h2>
+                <div class="confidence">
+                    <div class="bar" style="width: {{ (result.confidence * 100) | round(1) }}%"></div>
+                    <small>{{ (result.confidence * 100) | round(1) }}% confidence · {{ result.model }}</small>
+                </div>
+                <p><strong>Recyclable:</strong> <span class="tag">{{ info.recyclable }}</span></p>
+                <p><strong>Where it goes:</strong> {{ info.bin }}</p>
+                <p><strong>Usage:</strong> {{ info.usage }}</p>
+                <p><strong>Reuse ideas:</strong> {{ info.reuse }}</p>
+                <p><strong>Problems if Not Recycled:</strong> {{ info.problem }}</p>
+                {% if result.top_k | length > 1 %}
+                    <p class="others"><strong>Other possibilities:</strong>
+                        {% for r in result.top_k[1:] %}{{ r.category }} ({{ (r.confidence * 100) | round(1) }}%){% if not loop.last %}, {% endif %}{% endfor %}
+                    </p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Show the chosen image before uploading.
+        document.getElementById("file").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const img = document.getElementById("preview");
+            img.src = URL.createObjectURL(file);
+            img.hidden = false;
+            document.getElementById("hint").hidden = true;
+        });
+    </script>
+</body>
+</html>
